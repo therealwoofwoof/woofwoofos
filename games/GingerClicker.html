@@ -57,12 +57,11 @@
                 });
 
         startBtn.addEventListener("click", () => {
-
+            startBtn.disabled = true;
             statusE.innerText = "Ready?";
             setTimeout(() => {
                 statusE.innerText = "Go!"
                 gingerBtn.disabled = false;
-                startBtn.disabled = true;
                 timeLeftE.innerText = `Time Remaining: ${time} seconds`;
 
                 const timer = setInterval(() => {
@@ -73,7 +72,7 @@
                         gingerBtn.disabled = true;
                         startBtn.disabled = false;
                         statusE.innerText = "Time's up!";
-                        time = `30`;
+                        time = 30;
                         if (clicks > record) {
                             record = clicks;
                             recordE.innerText = `Record: ${record}`;
