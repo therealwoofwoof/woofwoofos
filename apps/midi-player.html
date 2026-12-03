@@ -6,8 +6,15 @@
 <body>
   <midi-player
   src="https://magenta.github.io/magenta-js/music/demos/melody.mid"
-  sound-font visualizer="#myVisualizer">
+  sound-font visualizer="#myVisualizer" id="player">
 </midi-player>
 <midi-visualizer type="waterfall" id="myVisualizer"></midi-visualizer>
+  <input type="file" id="midiUpload">
+  <script>
+    const midiFile = document.getElementById('midiUpload');
+    midiFile.addEventListener('change', (e) => {
+  document.getElementById('player').src = URL.createObjectURL(e.target.files[0]);
+});
+  </script>
 </body>
 </html>
